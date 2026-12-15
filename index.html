@@ -83,7 +83,10 @@ html,body{height:auto}
 .etile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:18px 18px 16px;border-radius:16px;border:2px solid var(--line);background:var(--panel);cursor:pointer;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s}
 .etile:hover{transform:translateY(-3px);border-color:#c0392b;box-shadow:0 10px 24px rgba(192,57,43,.18)}
 .etile .ei{font-size:34px}.etile b{font:800 19px var(--f-head)}.etile small{color:var(--muted);font-size:13.5px;line-height:1.4}
-#elecAct{background:linear-gradient(135deg,#fff7e0,#ffe9b8);border-color:#f2b705}
+#elecAct{background:linear-gradient(135deg,#ffd451,#f29f05);border-color:#d98a00;color:#1f1500}#elecAct small{color:#3d2a00}
+#elecQuiz{background:linear-gradient(135deg,#8a6cff,#5b3fd6);border-color:#4a2fc0;color:#fff}#elecQuiz small{color:rgba(255,255,255,.9)}
+#elecCrs{background:linear-gradient(135deg,#4fa3e8,#1f6fb8);border-color:#185f9e;color:#fff}#elecCrs small{color:rgba(255,255,255,.9)}
+.etile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
 @media (max-width:760px){.elec-tiles{grid-template-columns:1fr}}
 .dom-soon{text-align:center;padding:36px 20px;border:2px dashed var(--line);border-radius:16px;background:var(--panel)}
 .dom-soon .big{font-size:54px}.dom-soon h3{font:800 22px var(--f-head);margin:6px 0}.dom-soon p{max-width:520px;margin:0 auto 16px;line-height:1.55}
@@ -202,6 +205,28 @@ button{cursor:pointer}
 .card h2{font-size:15px;margin-bottom:8px}
 #mission{border:3px solid var(--safety);background:linear-gradient(135deg,rgba(242,183,5,.16),var(--panel) 70%)}
 #mission h2{font-size:19px!important}
+#mission .wo-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.wo .wo-sec{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;background:var(--panel)}
+.wo .wo-sec>summary{cursor:pointer;padding:8px 10px;font-weight:700;display:flex;gap:8px;align-items:center;list-style:none}
+.wo .wo-sec>summary::-webkit-details-marker{display:none}
+.wo .wo-sec[open]>summary{border-bottom:1px solid var(--line)}
+.wo .wo-sec>*:not(summary){margin-left:10px;margin-right:10px}.wo .wo-sec>*:last-child{margin-bottom:10px}.wo .wo-sec>summary+*{margin-top:8px}
+.wo .wo-n{flex:none;width:22px;height:22px;border-radius:50%;background:#1b2430;color:#f2b705;display:grid;place-items:center;font-size:12px}
+.wo .wo-ta,.wo input,.wo select{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#111;resize:vertical}
+.wo .wo-ta+.wo-ta{margin-top:6px}
+.wo .wo-zone{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13.5px;font-weight:600}
+.wo .wo-seg{display:inline-flex;gap:4px;flex-wrap:wrap}.wo .wo-seg button{font:inherit;font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#333;cursor:pointer}
+.wo .wo-seg button.on.wo-q{background:#e9ecef;border-color:#adb5bd}.wo .wo-seg button.on.wo-ok{background:#2f9e63;border-color:#2f9e63;color:#fff}.wo .wo-seg button.on.wo-ko{background:#d9343a;border-color:#d9343a;color:#fff}
+.wo .wo-hyp{border:1px solid var(--line);border-left:5px solid #adb5bd;border-radius:8px;padding:7px;margin-bottom:7px;display:grid;gap:5px;background:#fff}
+.wo .wo-hyp.wo-ok{border-left-color:#2f9e63;background:#f1faf4}.wo .wo-hyp.wo-ok select{text-decoration:line-through;color:#5b6b61}
+.wo .wo-hyp.wo-ko{border-left-color:#d9343a;background:#fff3f3}
+.wo .wo-hyp-top{display:flex;gap:6px;align-items:center}.wo .wo-hyp-top select{flex:1}
+.wo .wo-x{flex:none;border:0;background:none;font-size:20px;line-height:1;color:#868e96;cursor:pointer;padding:0 4px}
+.wo .wo-fb{margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:13.5px;font-weight:600;line-height:1.4}
+.wo .wo-fb.good{background:#e6f6ec;color:#1d6b40;border:1px solid #9fd6b4}.wo .wo-fb.bad{background:#fff4e0;color:#7a4a00;border:1px solid #f2c46b}
+.wo .wo-done>summary{color:#2f9e63}.wo .wo-done .wo-n{background:#2f9e63;color:#fff}
+.wo .wo-lock{opacity:.55}.wo .wo-lock>summary{cursor:not-allowed}
+.wo .wo-vals{display:grid;grid-template-columns:1fr 1fr auto;gap:5px}.wo .wo-mes{padding:4px 8px}
 #mission .mis-sym{font-size:18px;line-height:1.45;margin:10px 0 6px;font-weight:600}
 #mission .mis-sym b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:2px}
 #sel.selon{border:3px solid #4cc2e0;background:rgba(76,194,224,.14);animation:selpulse .9s ease}
@@ -238,7 +263,14 @@ table.notes input{width:76px!important;font-size:16px!important;padding:6px 8px!
 .helppanel{position:absolute;right:10px;top:54px;z-index:6;width:min(330px,calc(100% - 20px));background:rgba(13,23,32,.96);color:#eaf1f6;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px;font-size:13.5px;box-shadow:0 6px 22px rgba(0,0,0,.45)}
 .helppanel .btn{background:#ffd24a;color:#1c1500;border-color:#ffd24a;font-weight:600}
 .helpx{background:none;border:0;color:#eaf1f6;font-size:16px;cursor:pointer}
-.lcdfloat{position:absolute;left:10px;top:112px;width:min(150px,28%);padding:6px 10px;z-index:3;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.lcdfloat.idle .v{display:none}.lcdfloat.idle .s{font-size:12px;line-height:1.35;margin:0;opacity:1;font-family:var(--f-body,inherit)}
+.hudcol{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none;z-index:3;max-width:min(240px,45%)}
+.hudcol>.hud,.hudcol>.lcdfloat,.hudcol>.stepfloat{position:static}.hudcol>.lcdfloat,.hudcol>.stepfloat{width:230px;max-width:100%;box-sizing:border-box}
+.stepfloat{width:min(240px,34%);z-index:3;pointer-events:none;background:rgba(13,23,32,.88);color:#eaf1f6;border:2px solid #f2b705;border-radius:10px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.stepfloat .sn-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#ffd24a;font-weight:700}
+.stepfloat .sn-now{font-size:14.5px;font-weight:700;line-height:1.3;margin-top:2px}
+.stepfloat .sn-next{font-size:12px;color:#b9c6d2;margin-top:5px;line-height:1.3}
+.lcdfloat{position:absolute;left:10px;top:112px;width:min(200px,30%);padding:6px 10px;z-index:3;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .lcdfloat .v{font-size:19px;min-height:24px;text-align:center}
 .lcdfloat .s{font-size:11px;margin-top:4px}
 @media (max-width:700px){.lcdfloat{left:auto;right:10px;top:54px;width:min(170px,45%)}.subnav button{padding:5px 9px;font-size:13px}.banner{font-size:12px}}
@@ -291,6 +323,12 @@ code.k{font-family:var(--f-mono);background:var(--panel2);padding:1px 6px;border
 .sw{flex:none;width:26px;height:10px;border-radius:5px;margin-top:5px;border:1px solid var(--line)}
 .banner{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:calc(100% - 440px);text-align:center;background:#ffd24a;color:#1c1500;border-radius:10px;padding:6px 14px;font-weight:600;font-size:13px;pointer-events:none;z-index:4;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .seg button{min-width:0}
+#schClose,.schdrag{display:none}
+body.schfloat #viewSchema{position:fixed;z-index:60;top:120px;left:20px;width:min(48vw,760px);height:72vh;min-width:320px;min-height:240px;resize:both;overflow:auto;background:var(--bg,#f4f6f8);border:2px solid #1b2430;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:0 10px 10px;margin:0;max-width:none}
+body.schfloat #viewSchema .hello{position:sticky;top:0;z-index:2;background:#1b2430;color:#fff;margin:0 -10px 8px;padding:8px 12px;cursor:move;border-radius:9px 9px 0 0;user-select:none}
+body.schfloat #viewSchema .hello h2{color:#fff;margin:0;font-size:17px}body.schfloat #viewSchema .hello .muted{color:#c9d2dc}
+body.schfloat #schClose{display:inline-block;float:right;padding:4px 10px;background:#f2b705;color:#1b2430;border-color:#f2b705;font-weight:700}body.schfloat #viewSchema .hello select{background:#fff;color:#111}body.schfloat #viewSchema .hello label{color:#c9d2dc}body.schfloat .schdrag{display:block;margin:2px 0 0;font-size:12px}
+body.schfloat #viewSchema .schemabox{max-height:none}body.schfloat #viewSchema .schemapdf{height:60vh}
 .schemabox{overflow:auto;max-height:76vh;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px}
 .schemabox p{color:#444;margin:12px}
 .schemaimg{display:block;max-width:none;height:auto}
@@ -460,7 +498,27 @@ a.chip:hover{border-color:var(--accent)}
 .crs-h{font-family:var(--f-head);font-size:19px;margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .comp.sym{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .comp.sym .cl{display:flex;flex-direction:column;min-width:0}
-.comp.sym .cr{display:flex;align-items:center;justify-content:center;background:#fff;padding:10px;border-left:1px solid var(--line)}
+.comp.sym .cr img.sym-alone{display:none}
+.cr-mini{width:100%}.cr-mini .cr-h{font-weight:700;font-size:13px;color:#1b2430;margin:0 0 6px}.minisch{width:100%;height:auto;display:block;max-height:360px}
+.f1{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);z-index:70;background:var(--panel);color:var(--ink);border-left:2px solid #1b2430;box-shadow:-10px 0 40px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.f1-head{padding:12px 14px 8px;border-bottom:1px solid var(--line)}.f1-head h2{margin:0;font-size:18px}.f1-head p{margin:6px 0;font-size:13px}
+.f1-prog{height:8px;border-radius:6px;background:var(--panel2);overflow:hidden}.f1-prog i{display:block;height:100%;background:#2f9e63}
+.f1-body{overflow:auto;padding:10px 14px 30px;flex:1}
+.f1-it{border:1px solid var(--line);border-left:5px solid #adb5bd;border-radius:10px;padding:10px;margin:0 0 12px;background:var(--panel2)}
+.f1-it.ok{border-left-color:#2f9e63}.f1-it.ko{border-left-color:#e08a00}
+.f1-top{display:flex;gap:10px;align-items:flex-start}.f1-top img{width:78px;height:78px;object-fit:contain;background:#fff;border-radius:6px;border:1px solid var(--line)}
+.f1-n{flex:none;width:26px;height:26px;border-radius:50%;background:#1b2430;color:#f2b705;display:grid;place-items:center;font-weight:800}
+.f1-ff{flex:1;display:grid;gap:6px}.f1 label{display:grid;gap:3px;font-size:13px;font-weight:600}.f1 input[type=text],.f1 textarea{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#111;width:100%;box-sizing:border-box}
+.f1 .f1-rep{width:90px}
+.f1-circ{display:flex;gap:14px;align-items:center;margin:8px 0;font-size:13px;font-weight:600}.f1-circ label{display:flex;align-items:center;gap:5px;font-weight:500}
+.f1-role{margin-top:4px}.f1-sym{margin-top:8px;font-size:13px;font-weight:600}
+.f1-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}.f1-o{padding:2px;border:2px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}.f1-o img{width:100%;display:block}
+.f1-o.sel{border-color:#1f6fb8;box-shadow:0 0 0 2px #1f6fb8}.f1-o.good{border-color:#2f9e63;box-shadow:0 0 0 3px #2f9e63}
+.f1-m{display:inline-block;margin-left:4px;font-weight:800}.f1-m.ok{color:#2f9e63}.f1-m.ko{color:#d9343a}
+.f1-ans{margin-top:8px;font-size:13px;background:#fff4e0;color:#6b4300;border:1px solid #f2c46b;border-radius:8px;padding:6px 8px}
+@media print{body.printf1>*:not(#fiche1){display:none!important}body.printf1 #fiche1{position:static;width:auto;box-shadow:none;border:0;display:block}body.printf1 .f1-body{overflow:visible}body.printf1 .f1-head .row,body.printf1 .f1-it .row{display:none}body.printf1 .f1-it{page-break-inside:avoid;background:#fff}}
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;flex-direction:column;padding:16px;gap:8px}.ov-bar{display:flex;gap:8px;justify-content:flex-end}.ov-fr{flex:1;border:0;border-radius:10px;background:#fff}
+.comp.sym .cr{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;padding:10px;border-left:1px solid var(--line)}
 .comp.sym .cr img{width:100%;height:auto;max-height:420px;object-fit:contain;background:#fff;cursor:zoom-in}
 .comp.sym .imgs img{height:auto;max-height:300px;background:#fff}
 @media (max-width:700px){.comp.sym{grid-template-columns:1fr}.comp.sym .cr{border-left:0;border-top:1px solid var(--line)}}
@@ -545,17 +603,17 @@ a.chip:hover{border-color:var(--accent)}
     <div class="dom-hero elec"><button type="button" class="btn" id="elecBack">← Retour à l’atelier</button><h2>⚡ Électricité</h2><p class="muted">Les cours, les tests de connaissances et les activités de dépannage sur les armoires électriques.</p>
       </div>
     <div class="elec-tiles"><button type="button" class="etile" id="elecCrs"><span class="ei">📘</span><b>Mes cours</b><small>Les composants d’une armoire, puissance et commande, schémas animés</small></button><button type="button" class="etile" id="elecQuiz"><span class="ei">🎯</span><b>Tester mes connaissances</b><small>3 tests corrigés tout de suite (18/20 à chacun pour débloquer les activités)</small></button><button type="button" class="etile" id="elecAct"><span class="ei">🔧</span><b>Activités</b><small>Diagnostic des armoires en 3D et recherche de composants</small></button></div>
-    <div class="hello"><h2>📘 Mes cours</h2></div>
+    <section id="secCrs"><div class="hello"><h2>📘 Mes cours</h2></div>
     <div class="courses" id="courseList">
       <button type="button" class="course doc" data-crs="crs1"><span class="pill tag">Cours</span><h3>Les composants d'une armoire</h3><span class="muted">17 appareils en photo, avec leur rôle en une phrase : protéger, commander, alimenter, raccorder.</span></button>
 <button type="button" class="course doc" data-crs="crs2"><span class="pill tag">Cours</span><h3>Puissance et commande : lire un schéma</h3><span class="muted">Deux parties à distinguer, un schéma animé où l’on fait tourner le moteur, puis trois schémas annotés.</span></button>
     </div>
-    <div class="hello" style="margin-top:26px"><h2>🎯 Tester mes connaissances</h2><p class="muted" style="margin:4px 0 0">Des petits tests corrigés tout de suite : vous savez aussitôt si c’est juste, et la bonne réponse s’affiche.</p></div>
+    </section><section id="secQuiz" hidden><div class="hello"><h2>🎯 Tester mes connaissances</h2><p class="muted" style="margin:4px 0 0">Des petits tests corrigés tout de suite : vous savez aussitôt si c’est juste, et la bonne réponse s’affiche.</p></div>
     <div class="courses">
       <button type="button" class="course quizcard" data-quiz="comp"><span class="pill warn tag">Test · 10 questions</span><h3>Les composants d’une armoire</h3><span class="muted">Pour chaque appareil : à quoi il sert, sa lettre de repère et son symbole.</span><span class="best" data-best="comp"></span></button>
       <button type="button" class="course quizcard" data-quiz="pc"><span class="pill warn tag">Test · 10 questions</span><h3>Puissance et commande</h3><span class="muted">Répondez avec vos mots : la correction regarde si l’idée est juste.</span><span class="best" data-best="pc"></span></button>
       <button type="button" class="course quizcard" data-quiz="sym"><span class="pill warn tag">Test · 10 symboles</span><h3>Les symboles à connaître</h3><span class="muted">Un symbole s’affiche : donnez son nom et sa lettre de repère.</span><span class="best" data-best="sym"></span></button>
-    </div>
+    </div></section>
   </main>
 
   <main id="viewCourse" hidden>
@@ -693,11 +751,11 @@ a.chip:hover{border-color:var(--accent)}
         <p id="helpText" style="margin:0 0 10px;line-height:1.45"></p>
         <div class="row" style="gap:8px"><button type="button" class="btn" id="helpMore">Un autre indice</button><span id="helpLvl" style="font-size:12px;opacity:.75"></span></div>
       </div>
-      <div class="hud" id="hud"></div>
-      <div class="lcd lcdfloat" id="lcd" aria-live="polite"><div class="v" id="lcdV">—</div><div class="s" id="lcdS" style="display:none"></div></div>
+      <div class="hudcol"><div class="hud" id="hud"></div><div class="lcd lcdfloat" id="lcd" aria-live="polite"><div class="v" id="lcdV">—</div><div class="s" id="lcdS" style="display:none"></div></div><div class="stepfloat" id="stepNow" hidden></div></div>
+      
       <div class="stagehelp" id="stageHelp">Glisser : tourner · Molette : zoomer · Cliquer un outil sur l’établi, puis les points dorés.<br>Clavier : <kbd>V</kbd> VAT · <kbd>M</kbd> multimètre · <kbd>1</kbd>–<kbd>5</kbd> molette · <kbd>G</kbd> gants · <kbd>Échap</kbd> reposer · <kbd>R</kbd> recentrer</div>
       <div class="stagebar">
-        <button type="button" id="btnSound" aria-pressed="true">Son</button>
+        <button type="button" id="btnSound" aria-pressed="true" hidden>Son</button>
         <button type="button" id="btnLabels" aria-pressed="true">Repères</button>
         <button type="button" id="btnSide">Vue côté (sectionneur)</button>
         <button type="button" id="btnReset">Recentrer</button>
@@ -711,6 +769,7 @@ a.chip:hover{border-color:var(--accent)}
     <aside class="side">
       <section class="card guide" id="guide" hidden></section>
       <section class="card" id="mission"></section>
+      <section class="card wo" id="woCard" hidden></section>
       <section class="card" id="stepsCard"><h2>Étapes à suivre</h2><ol class="steps" id="steps"></ol></section>
       <section class="card" id="toolsCard" hidden>
         <h2>Outils</h2>
@@ -768,7 +827,7 @@ a.chip:hover{border-color:var(--accent)}
   </main>
 
   <main id="viewSchema" hidden>
-    <div class="hello"><h2>Schéma électrique</h2><div class="row" style="margin:6px 0"><label for="schemaCab" class="muted">Armoire</label><select id="schemaCab" style="width:auto"></select></div><p class="muted" id="schemaHello" style="margin:4px 0 0"></p></div>
+    <div class="hello"><button type="button" class="btn" id="schClose" title="Fermer le schéma">✕ Fermer</button><h2>Schéma électrique</h2><p class="muted schdrag">Déplacez cette fenêtre en la tirant par son titre, agrandissez-la par son coin en bas à droite.</p><div class="row" style="margin:6px 0"><label for="schemaCab" class="muted">Armoire</label><select id="schemaCab" style="width:auto"></select></div><p class="muted" id="schemaHello" style="margin:4px 0 0"></p></div>
     <section class="card">
       <div class="row" style="margin-bottom:8px">
         <span id="schemaZoom" class="row" hidden><button type="button" class="btn" id="zOut" aria-label="Réduire">−</button><button type="button" class="btn" id="zFit">Ajuster</button><button type="button" class="btn" id="zIn" aria-label="Agrandir">+</button></span>
@@ -905,6 +964,7 @@ let queue = [], flushing = false, writeErr = false, flushT = 0;
 const fl = k => S.fault === k;
 function log(type, text) {
   const ev = { t: Date.now(), type, text };
+  if (type === 'mesure') S.lastMeas = String(text).replace(/^Multimètre /, '');
   S.journal.unshift(ev); if (S.journal.length > 80) S.journal.pop();
   renderJournal();
   if (S.session) { queue.push({ t: ev.t, type, text, cab: CAB ? CAB.key + (S.hunt ? ' (recherche)' : S.guided ? ' (guidé)' : '') : '' }); if (queue.length > 600) queue.splice(0, queue.length - 600); scheduleFlush(); }
@@ -1651,14 +1711,14 @@ function toggleQ1() {
   if (S.padlock) { setLcd(CAB.main + ' verrouillé', 'Retirez le cadenas avant de refermer ' + CAB.main + '.', 'bad'); return; }
   S.q1 = !S.q1; log('q1', S.q1 ? CAB.main + ' fermé : l’armoire est sous tension.' : CAB.main + ' ouvert.'); refresh();
 }
-function setLcd(v, s, state) { $('#lcdV').textContent = (v === 'OFF' ? '—' : v); const showS = v === 'ERREUR' || v === 'ACCIDENT'; $('#lcdS').textContent = showS ? s : ''; $('#lcdS').style.display = showS ? '' : 'none'; const l = $('#lcd'); l.classList.toggle('bad', state === 'bad'); l.classList.toggle('ok', state === 'ok'); }
+function setLcd(v, s, state) { const idle = v === 'OFF' || v === '—'; $('#lcd').classList.toggle('idle', idle); $('#lcdV').textContent = (v === 'OFF' ? '—' : v); if (idle) { $('#lcdS').textContent = '📟 Écran de mesure : la valeur du multimètre, ou la réponse de la VAT (tension présente / absence de tension), s’affiche ici.'; $('#lcdS').style.display = ''; setTimeout(placeStepNow, 0); return; } const showS = v === 'ERREUR' || v === 'ACCIDENT'; $('#lcdS').textContent = showS ? s : ''; $('#lcdS').style.display = showS ? '' : 'none'; const l = $('#lcd'); l.classList.toggle('bad', state === 'bad'); l.classList.toggle('ok', state === 'ok'); setTimeout(placeStepNow, 0); }
 function flash(msg, kind) { const f = $('#flash'); f.textContent = msg; f.classList.toggle('ok', kind === 'ok'); f.classList.add('on'); clearTimeout(flash.t); flash.t = setTimeout(() => f.classList.remove('on'), 3200); }
 function accident(msg) { S.stats.accidents++; sound('buzz'); flash('Accident simulé : ' + msg); log('accident', 'Accident : ' + msg); setLcd('ACCIDENT', msg, 'bad'); refresh(); }
 function faute(msg) { S.stats.fautes++; sound('err'); log('faute', 'Faute : ' + msg); setLcd('ERREUR', msg, 'bad'); refresh(); }
 /* sons courts générés par le navigateur (aucun fichier à charger) */
 let actx = null;
 function sound(kind) {
-  if (!S.sound) return;
+  return; /* son retiré */
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === 'suspended') actx.resume();
@@ -1716,11 +1776,13 @@ function newFault() {
   S.tool = null; ['vat', 'multi'].forEach(k => layoutTool(k, false)); resetProbes(); if (toolBox) toolBox.visible = false;
   if (faultBox) faultBox.visible = false; if (selBox) selBox.visible = false; if (selGlow) selGlow.visible = false; S.sel = null; $('#diagMsg') && ($('#diagMsg').textContent = '');
   setLcd('—', prev ? 'Panne changée : nouveau symptôme. Prenez la VAT ou le multimètre sur l\u2019établi.' : 'Prenez la VAT ou le multimètre sur l\u2019établi.', 'idle');
-  log('start', (prev ? 'Panne changée. ' : 'Nouvelle panne. ') + FAULTS[k].sym); refresh();
+  S.woPart = null; if (WO_ON()) woReset(); else woRender();
+  log('start', (prev ? 'Panne changée. ' : 'Nouvelle panne. ') + (WO_ON() ? 'Bon de travail : ' + woCall() : FAULTS[k].sym)); refresh();
 }
 function submitDiag() {
   const v = $('#diagSel').value; if (!v) return;
   const msg = $('#diagMsg');
+  if (WO_ON()) log('fiche', woSummary());
   if (S.fault && FAULTS[S.fault].comp === v) {
     S.found = true; sound('ok'); faultBox.setFromObject(compGroups[FAULTS[S.fault].hl || v]); faultBox.visible = true;
     log('diag_ok', 'Diagnostic juste : ' + FAULTS[S.fault].label + ' (' + v + ').'); refresh();
@@ -1729,13 +1791,14 @@ function submitDiag() {
   }
 }
 function repair(kind) {
+  if (S.guided && WO_ON() && S.wo && !woOk(5)) { flash('Avant de réparer, faites valider la partie 5 de la fiche : cause de la panne et mode opératoire.'); woRender(); const d = $('#woCard details[data-k=cause]'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
   if (!(S.padlock && !S.q1 && S.proc.absence)) { accident('intervention sans consignation complète (' + CAB.main + ' ouvert, cadenas posé, absence de tension vérifiée).'); return; }
   const F = FAULTS[S.fault];
   if (kind !== F.kind) {
     faute(kind === 'comp' ? 'composant remplacé alors qu\u2019il n\u2019est pas défectueux : le défaut vient d\u2019une connexion (fil ou borne).' : 'connexion refaite alors que le composant est défectueux : il faut le remplacer.'); return;
   }
   log('replace', kind === 'comp' ? 'Remplacement de ' + F.comp + ' après consignation.' : 'Connexion refaite (' + F.label + ') après consignation.');
-  S.fault = null; S.replaced = true; refresh();
+  S.woPart = F.label; S.fault = null; S.replaced = true; refresh();
 }
 function checkDone() {
   if (S.replaced && !S.done && S.q1 && !S.padlock) {
@@ -1743,7 +1806,7 @@ function checkDone() {
     if (S.guided) {
       S.score = { guided: true, ms: Date.now() - S.t0 }; S.stats.lastMs = S.score.ms;
       log('done', 'Mode guidé : machine remise en service en ' + dur(S.score.ms) + '.');
-      flash('Bravo, la machine est remise en service !', 'ok'); sound('win'); refresh(); return;
+      flash('Bravo, la machine est remise en service ! Terminez la partie 6 de la fiche.', 'ok'); sound('win'); refresh(); setTimeout(woRender, 0); return;
     }
     const b = S.base || {}, d = k => (S.stats[k] || 0) - (b[k] || 0);
     const sc = { ms: Date.now() - S.t0, accidents: d('accidents'), fautes: d('fautes'), diagErr: d('diagErr'), aides: d('aides') };
@@ -1751,6 +1814,7 @@ function checkDone() {
     S.score = sc; S.stats.lastScore = sc.pts; S.stats.lastMs = sc.ms; S.stats.lastCab = CAB.key;
     if (sc.pts > +(lsGet('best-' + CAB.key) || 0)) lsSet('best-' + CAB.key, String(sc.pts));
     log('done', 'Machine remise en service en ' + dur(sc.ms) + '. Score : ' + sc.pts + ' / 100.');
+    if (WO_ON()) { log('fiche', woSummary()); setTimeout(woRender, 0); }
     flash('Bravo, la machine est remise en service ! Score : ' + sc.pts + ' / 100', 'ok'); sound('win'); refresh();
   }
 }
@@ -1769,7 +1833,167 @@ function updateVisuals() {
   labelSprites.forEach(s => { s.visible = S.labels && !S.hunt; s.material.opacity = S.tool ? .5 : .92; });
   dirty = true;
 }
+/* ---------- Bon de travail + fiche de diagnostic (armoire extrudicc, mode libre) ---------- */
+const WO_ON = () => !!(CAB && !S.hunt);
+const WO_MOT = 'L’opérateur de l’atelier de production signale une défaillance : le moteur ne fonctionne pas. Trouvez la panne.';
+const woCall = () => (!S.fault ? CAB.fixed : CAB.call ? CAB.call(S.fault) : /moteur tourne/.test(FAULTS[S.fault].sym) ? 'L’opérateur de l’atelier de production signale une défaillance : la machine ne produit plus. Trouvez la panne.' : WO_MOT);
+const WO_ST = [['', '?'], ['ok', '✓ Bon'], ['ko', '✗ En défaut']];
+function woReset() { S.wo = { risques: '', constat: '', puis: '', cmd: '', hyp: [{ c: '', moyen: '', att: '', tr: '', st: '' }, { c: '', moyen: '', att: '', tr: '', st: '' }], cause: '', mode: '', cr: '', ok: {}, fb: {}, fk: S.fault }; const c = $('#woCard'); if (c) delete c.dataset.init; woRender(); }
+function woFilled(t) { return String(t || '').trim().length >= 3; }
+function woSeg(val, set, labels) {
+  return el('div', { class: 'wo-seg', role: 'group' }, ...labels.map(([v, t]) => el('button', { type: 'button', class: 'wo-' + (v || 'q') + (val === v ? ' on' : ''), 'aria-pressed': String(val === v), text: t, onclick: () => { set(v); woRender(); renderSteps(); } })));
+}
+function woArea(key, ph, rows) {
+  return el('textarea', { class: 'wo-ta', rows: String(rows || 2), placeholder: ph, text: S.wo[key], oninput: e => { S.wo[key] = e.target.value; renderSteps(); } });
+}
+function woSec(n, title, open, ...kids) { const d = el('details', { class: 'wo-sec' }, el('summary', {}, el('span', { class: 'wo-n', text: n }), title), ...kids); if (open) d.open = true; return d; }
+/* mode guidé : chaque partie de la fiche est corrigée tout de suite, sans donner la réponse */
+const WO_POWER = { degroupeur: { q3: 'both' }, mom: { gv5: 1, th2: 1, gv7: 1 }, savonicc: { gv: 1, f2: 1 }, extrudicc: { q6: 1 } };
+const woFaultZone = () => { const z = (WO_POWER[CAB.key] || {})[S.wo && S.wo.fk]; return z === 'both' ? 'both' : z ? 'p' : 'c'; };
+const woCompZones = id => { const g = PTG.filter(x => x.comp === id), p = g.some(x => x.pts.some(q => q[1] === 'L3')), c = g.some(x => !x.pts.some(q => q[1] === 'L3')); return { p: p || /^W/.test(id) && false, c: c || /^W/.test(id) }; };
+const woHas = (t, re) => re.test(String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase());
+const woOk = n => !!(S.wo && S.wo.ok[n]);
+function woCheck(n) {
+  const W = S.wo, t = n === 1 ? W.risques : n === 2 ? W.constat : n === 5 ? W.cause + ' ' + W.mode : W.cr; let good = false, msg = '';
+  if (n === 1) {
+    const dang = woHas(t, /electri|electrocu|choc|contact (direct|indirect)|court.?circuit|arc|tension/), dom = woHas(t, /brul|mort|deces|blessur|cardiaque|electrocu|electris/);
+    const prev = [/gant|epi|lunette|ecran|visiere|tenue/, /consign/, /cadenas|condamn/, /vat|absence de tension|verif/, /habilit/].filter(r => woHas(t, r)).length;
+    if (!dang) msg = 'Pas encore. Quel est le danger principal quand on intervient dans une armoire sous tension ? Revoyez votre phénomène dangereux.';
+    else if (!dom) msg = 'Bon début : vous avez trouvé le danger. Mais quelles blessures peut-il provoquer sur une personne ? Complétez les dommages.';
+    else if (prev < 2) msg = prev ? 'Vous n’êtes pas allé assez loin dans la prévention : une seule mesure, c’est trop peu. Que portez-vous ? Que faites-vous à l’armoire avant de mettre les mains dedans ?' : 'Il manque les mesures de prévention : comment vous protégez-vous ? Pensez à ce que vous portez et à la procédure avant d’intervenir.';
+    else { good = true; msg = 'Très bien : danger, dommages et mesures de prévention sont là. Je valide, on passe à la suite.'; }
+  } else if (n === 2) {
+    const mot = woHas(t, /moteur|machine/) && woHas(t, /ne tourne|ne demarre|arret|ne fonctionne|ne marche|ne produit/), obs = woHas(t, /voyant|allume|eteint|colle|contacteur|afficheur|led|lumiere/);
+    const fct = woHas(t, /fonction|alimenter|entrainer|commande|puissance|faire tourner|mise en marche|demarrage|production/);
+    if (!mot) msg = 'Pas encore. Que constate l’opérateur ? Reprenez le motif d’appel avec vos mots.';
+    else if (!obs) msg = 'D’accord pour le constat de l’opérateur, mais vous, qu’avez-vous observé dans l’armoire ? Regardez les voyants et les appareils, et notez ce qui est allumé ou éteint.';
+    else if (!fct) msg = 'Votre constat est bon. Il manque la fonction défaillante : quelle fonction de la machine n’est plus réalisée ?';
+    else { good = true; msg = 'Constat clair et fonction identifiée : validé, on passe à la suite.'; }
+  } else if (n === 3) {
+    const z = woFaultZone(), P = W.puis, C = W.cmd;
+    if (!P || !C) msg = 'Indiquez un avis pour les deux parties : puissance et commande.';
+    else if (P === 'ko' && C === 'ko') msg = 'Les deux parties en défaut en même temps ? C’est peu probable. Revoyez vos observations : les contacteurs sont-ils collés ou non ?';
+    else if (P !== 'ko' && C !== 'ko') msg = 'Si tout est bon, pourquoi le moteur ne fonctionne-t-il pas ? Une des deux parties est forcément en défaut.';
+    else if (z === 'both' || (z === 'p' && P === 'ko') || (z === 'c' && C === 'ko')) { good = true; msg = 'Bonne analyse des observations : validé, on passe à la suite.'; }
+    else msg = 'Ce n’est pas cohérent avec ce que montre l’armoire. Regardez à nouveau les voyants des contacteurs : s’ils sont collés, la commande a fait son travail.';
+  } else if (n === 4) {
+    const hy = W.hyp.filter(h => h.c), z = woFaultZone(), zone = z === 'both' ? null : z;
+    if (hy.length < 2) msg = 'Il faut au moins deux hypothèses : quels autres composants pourraient expliquer le défaut ?';
+    else if (new Set(hy.map(h => h.c)).size < hy.length) msg = 'Vous avez mis deux fois le même composant. Proposez des hypothèses différentes.';
+    else if (hy.some(h => !woFilled(h.moyen))) msg = 'Pour chaque hypothèse, indiquez comment vous allez la vérifier (quelle mesure, entre quels points, sur quel calibre).';
+    else if (zone && !hy.some(h => woCompZones(h.c)[zone])) msg = 'Vos hypothèses ne sont pas dans la partie que vous avez trouvée en défaut. Cherchez les composants de cette partie.';
+    else { good = true; msg = 'Hypothèses cohérentes, avec un moyen de vérification : validé. Passez aux mesures, puis marquez chaque hypothèse « écartée » ou « défaillante ».'; }
+  } else if (n === 5) {
+    const F = FAULTS[W.fk] || {}, id = String(F.comp || '').toLowerCase(), ids = [id, String(F.hl || '').toLowerCase()].filter(Boolean);
+    const named = ids.some(i => woHas(W.cause, new RegExp('(^|[^a-z0-9])' + i.replace(/[^a-z0-9]/g, '') + '([^a-z0-9]|$)'))) || woHas(W.cause, new RegExp(String(F.label || '').split(' ')[0] + '.*' + (String(F.label || '').split(' ')[1] || ''), 'i'));
+    const steps = [/consign/, /remplac|depos|change|resserr|refai|reconnect/, /deconsign|remet|remise/, /essai|verifi|test|control/].filter(r => woHas(W.mode, r)).length;
+    if (!S.found && !S.replaced && !S.done) msg = 'Trouvez d’abord la panne avec vos mesures, puis revenez compléter cette partie.';
+    else if (!named) msg = 'Votre cause ne désigne pas l’élément que vos mesures ont montré en défaut. Nommez-le avec son repère.';
+    else if (steps < 3) msg = 'Votre mode opératoire n’est pas assez complet. Que faites-vous avant de toucher à l’armoire ? Et après le remplacement, avant de rendre la machine ?';
+    else { good = true; msg = 'Cause et mode opératoire validés. Vous pouvez réparer.'; }
+  } else {
+    if (!S.done) msg = 'Terminez d’abord l’intervention : la machine doit être remise en service.';
+    else if (String(W.cr || '').trim().length < 30 || !woHas(W.cr, /remplac|resserr|refai|change|repar/)) msg = 'Votre compte rendu est trop court. Dites ce qui a été fait, sur quel élément, et dans quel état vous rendez la machine.';
+    else { good = true; msg = 'Compte rendu validé. Bravo, la fiche de diagnostic est complète !'; }
+  }
+  W.ok[n] = good; W.fb[n] = { good, msg }; log('fiche', 'Fiche partie ' + n + (good ? ' validée' : ' à revoir'));
+  woRender(); renderGuide(); refresh();
+}
+function woHypCheck(i) {
+  const h = S.wo.hyp[i]; if (!S.guided || !h.c || !h.st) { h.fb = null; return; }
+  const F = FAULTS[S.wo.fk] || {}, bad = h.c === F.comp;
+  h.fb = h.st === 'ok' && bad ? { good: false, msg: 'Attention : avez-vous vraiment une mesure qui prouve que ' + h.c + ' fonctionne ? Revérifiez avant de l’écarter.' }
+    : h.st === 'ko' && !bad ? { good: false, msg: 'Vos mesures montrent-elles vraiment que ' + h.c + ' est en défaut ? Comparez la tension en amont et en aval.' }
+    : { good: true, msg: h.st === 'ok' ? 'D’accord, ' + h.c + ' est écarté.' : 'Oui, vos mesures désignent bien ' + h.c + '.' };
+}
+function woRender() {
+  const c = $('#woCard'); if (!c) return; c.hidden = !WO_ON(); if (c.hidden || !S.wo) return;
+  const W = S.wo, G = !!S.guided, open = new Set([...c.querySelectorAll('details')].filter(d => d.open).map(d => d.dataset.k));
+  const first = !c.dataset.init; c.dataset.init = '1';
+  const opt = id => el('option', { value: id, text: id + ' · ' + (DIAG_NAMES[id] || compById(id).name) });
+  const rows = W.hyp.map((h, i) => el('div', { class: 'wo-hyp wo-' + (h.st || 'q') },
+    el('div', { class: 'wo-hyp-top' }, el('b', { text: (i + 1) + '.' }),
+      el('select', { 'aria-label': 'Hypothèse ' + (i + 1), onchange: e => { h.c = e.target.value; woHypCheck(i); renderSteps(); } }, el('option', { value: '', text: 'Composant suspecté…' }), ...DIAG_LIST.map(opt)),
+      el('button', { type: 'button', class: 'wo-x', title: 'Retirer cette hypothèse', text: '×', onclick: () => { W.hyp.splice(i, 1); woRender(); renderSteps(); } })),
+    el('input', { type: 'text', placeholder: 'Moyen de vérification (ex. V= entre + et 0 V en sortie)', value: h.moyen, oninput: e => { h.moyen = e.target.value; } }),
+    el('div', { class: 'wo-vals' },
+      el('input', { type: 'text', placeholder: 'Valeur attendue', value: h.att, oninput: e => { h.att = e.target.value; } }),
+      el('input', { type: 'text', placeholder: 'Valeur trouvée', value: h.tr, oninput: e => { h.tr = e.target.value; } }),
+      el('button', { type: 'button', class: 'btn wo-mes', title: 'Recopier la dernière mesure faite', text: '📏', onclick: () => { if (!S.lastMeas) { flash('Faites d’abord une mesure.', 'warn'); return; } h.tr = S.lastMeas; woRender(); } })),
+    woSeg(h.st, v => { h.st = v; woHypCheck(i); }, [['', '?'], ['ok', '✓ Écarté (bon)'], ['ko', '✗ Défaillant']]),
+    h.fb ? el('p', { class: 'wo-fb ' + (h.fb.good ? 'good' : 'bad'), text: (h.fb.good ? '✅ ' : '⚠️ ') + h.fb.msg }) : null));
+  rows.forEach((r, i) => { r.querySelector('select').value = W.hyp[i].c; });
+  const N = { risk: 1, cst: 2, zone: 3, hyp: 4, cause: 5, cr: 6 };
+  const locked = k => G && N[k] > 1 && !woOk(N[k] - 1);
+  const sec = (k, n, t, ...kids) => {
+    const lk = locked(k), done = G && woOk(N[k]), fb = W.fb[N[k]];
+    if (G && !lk) kids.push(el('div', { class: 'row', style: 'margin-top:8px' }, el('button', { type: 'button', class: 'btn primary', text: done ? '✔ Validé · refaire corriger' : '✔ Faire corriger', onclick: () => woCheck(N[k]) })));
+    if (G && fb && !lk) kids.push(el('p', { class: 'wo-fb ' + (fb.good ? 'good' : 'bad'), text: (fb.good ? '✅ ' : '✍️ ') + fb.msg }));
+    const nextOpen = G && !lk && !done && !open.has(k) && first === false && N[k] === woNext();
+    const d = woSec(done ? '✓' : lk ? '🔒' : n, t + (lk ? ' (validez d’abord la partie ' + (N[k] - 1) + ')' : ''), !lk && (first ? (G ? N[k] === 1 : k === 'hyp' || k === 'risk') : open.has(k) || nextOpen), ...(lk ? [] : kids));
+    d.dataset.k = k; if (done) d.classList.add('wo-done'); if (lk) d.classList.add('wo-lock'); return d;
+  };
+  const done = S.done, ms = Date.now() - (S.t0 || Date.now());
+  c.replaceChildren(
+    el('h2', { text: '📝 Fiche de diagnostic' + (G ? ' · corrigée au fur et à mesure' : '') }),
+    el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:12.5px', text: G ? 'Complétez chaque partie puis cliquez sur « Faire corriger ». La correction vous dit ce qui manque, sans donner la réponse. Chaque partie validée débloque la suivante ; les mesures commencent quand la partie 4 est validée.' : 'Notez votre démarche au fur et à mesure : elle est envoyée à votre professeur avec votre diagnostic.' }),
+    sec('risk', '1', 'Risques et prévention', woArea('risques', 'Phénomènes dangereux (contact direct, court-circuit…), dommages possibles, mesures de prévention (EPI, consignation…)', 3)),
+    sec('cst', '2', 'Constat et fonction défaillante', woArea('constat', 'Circonstances, voyants allumés / éteints, bruits… Quel mouvement ou quelle action n’est pas réalisé ?', 3)),
+    sec('zone', '3', 'Où se trouve la panne ?',
+      el('div', { class: 'wo-zone' }, el('span', { text: 'Partie puissance' }), woSeg(W.puis, v => { W.puis = v; }, WO_ST)),
+      el('div', { class: 'wo-zone' }, el('span', { text: 'Partie commande' }), woSeg(W.cmd, v => { W.cmd = v; }, WO_ST))),
+    sec('hyp', '4', 'Hypothèses, mesures et vérifications',
+      el('p', { class: 'muted', style: 'margin:0 0 6px;font-size:12.5px', text: 'Classez vos hypothèses de la plus probable à la moins probable. Après chaque mesure, marquez le composant « écarté » s’il fonctionne.' }),
+      ...rows,
+      W.hyp.length < 7 ? el('button', { type: 'button', class: 'btn', text: '+ Ajouter une hypothèse', onclick: () => { W.hyp.push({ c: '', moyen: '', att: '', tr: '', st: '' }); woRender(); renderSteps(); } }) : null),
+    sec('cause', '5', 'Cause de la panne et remplacement',
+      woArea('cause', 'Élément défaillant et cause de la panne', 2),
+      woArea('mode', 'Mode opératoire du remplacement (consignation, dépose, repose, essais…)', 3)),
+    sec('cr', '6', 'Compte rendu d’intervention',
+      el('p', { class: 'muted', style: 'margin:0 0 6px;font-size:12.5px', text: 'Temps passé : ' + (done && S.score ? dur(S.score.ms) : dur(ms) + ' (en cours)') + ' · temps alloué : 4 h' + (done ? ' · pièce : ' + (S.woPart || '—') : '') }),
+      woArea('cr', 'Désignation de l’intervention, cause, consignes transmises à l’opérateur', 3)),
+    el('div', { class: 'row', style: 'margin-top:10px' }, el('button', { type: 'button', class: 'btn', text: '🖨️ Imprimer ma fiche', onclick: woPrint })));
+}
+const woNext = () => { for (let n = 1; n <= 6; n++) if (!woOk(n)) return n; return 7; };
+function woSummary() {
+  const W = S.wo; if (!W) return ''; const st = v => v === 'ok' ? 'bon' : v === 'ko' ? 'en défaut' : '?';
+  const hy = W.hyp.filter(h => h.c).map(h => h.c + ' ' + (h.st === 'ok' ? 'écarté' : h.st === 'ko' ? 'défaillant' : '?') + (h.tr ? ' (' + h.tr + ')' : '')).join(' ; ');
+  const cut = (t, n) => { t = String(t || '').trim().replace(/\s+/g, ' ').replace(/[.\s]+$/, ''); return t.length > n ? t.slice(0, n) + '…' : t; };
+  return (S.guided ? 'Fiche (guidé, parties validées : ' + ([1, 2, 3, 4, 5, 6].filter(woOk).join(', ') || 'aucune') + ') : puissance ' : 'Fiche : puissance ') + '' + st(W.puis) + ', commande ' + st(W.cmd) + '. Hypothèses : ' + (hy || 'aucune') + '.' + (W.constat.trim() ? ' Constat : ' + cut(W.constat, 140) + '.' : '') + (W.cause.trim() ? ' Cause : ' + cut(W.cause, 140) + '.' : '');
+}
+function woPrint() {
+  const W = S.wo, e = t => String(t || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\n/g, '<br>');
+  const st = v => v === 'ok' ? 'Bon' : v === 'ko' ? 'En défaut' : '—', who = S.session ? S.session.name : '';
+  const html = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Fiche de diagnostic</title><style>body{font:14px Arial;margin:24px;color:#111}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;background:#e9ecef;padding:5px 8px;margin:16px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:5px;vertical-align:top;text-align:left}.box{border:1px solid #999;min-height:40px;padding:6px}</style></head><body>' +
+    '<h1>Bon de travail N°1 · Fiche de diagnostic</h1><p>' + e(who) + ' · Armoire extrudicc · Atelier : Production · ' + new Date().toLocaleDateString('fr-FR') + '</p>' +
+    '<h2>Motif d’appel</h2><div class="box">' + e(woCall()) + '</div>' +
+    '<h2>1. Risques et prévention</h2><div class="box">' + e(W.risques) + '</div>' +
+    '<h2>2. Constat et fonction défaillante</h2><div class="box">' + e(W.constat) + '</div>' +
+    '<h2>3. Localisation</h2><p>Partie puissance : <b>' + st(W.puis) + '</b> · Partie commande : <b>' + st(W.cmd) + '</b></p>' +
+    '<h2>4. Hypothèses</h2><table><tr><th>N°</th><th>Hypothèse</th><th>Moyen de vérification</th><th>Valeur attendue</th><th>Valeur trouvée</th><th>Conclusion</th></tr>' +
+    W.hyp.map((h, i) => '<tr><td>' + (i + 1) + '</td><td>' + e(h.c ? h.c + ' · ' + (DIAG_NAMES[h.c] || compById(h.c).name) : '') + '</td><td>' + e(h.moyen) + '</td><td>' + e(h.att) + '</td><td>' + e(h.tr) + '</td><td>' + (h.st === 'ok' ? 'Écarté' : h.st === 'ko' ? 'Défaillant' : '') + '</td></tr>').join('') + '</table>' +
+    '<h2>5. Cause de la panne</h2><div class="box">' + e(W.cause) + '</div><p><b>Mode opératoire du remplacement</b></p><div class="box">' + e(W.mode) + '</div>' +
+    '<h2>6. Compte rendu d’intervention</h2><div class="box">' + e(W.cr) + '</div><p>Temps passé : ' + (S.score ? dur(S.score.ms) : dur(Date.now() - S.t0)) + ' · Temps alloué : 4 h</p>' +
+    '<script>setTimeout(function(){print()},300)<\/script></body></html>';
+  const w = window.open('', '_blank'); if (!w) { alert('Votre navigateur a bloqué la fenêtre : autorisez les fenêtres pour ce site.'); return; } w.document.open(); w.document.write(html); w.document.close();
+}
+function woSteps() {
+  const Q = CAB.main, W = S.wo || { hyp: [] }, fin = S.found || S.replaced || S.done;
+  return [
+    ['Identifier les risques et les mesures de prévention', woFilled(W.risques) || fin, 'Complétez la partie 1 de la fiche de diagnostic.'],
+    ['Établir le constat et identifier la fonction défaillante', woFilled(W.constat) || fin, 'Observez l’armoire et notez ce que vous voyez, puis complétez la partie 2.'],
+    ['Lister et hiérarchiser les hypothèses', W.hyp.filter(h => h.c).length >= 2 || fin, 'Choisissez au moins deux composants suspects dans la partie 4, du plus probable au moins probable.'],
+    ['Enfiler les gants isolants', S.gloves || S.replaced || S.done, 'Cliquez sur les gants sur l’établi, ou sur le bouton « Gants isolants ».'],
+    ['Effectuer les tests et mesures', S.stats.mesures > (S.m0 || 0) || fin, 'Multimètre en V~ ou V=, de l’arrivée vers l’aval. Notez chaque valeur trouvée et écartez les composants qui fonctionnent.'],
+    ['Identifier le composant défectueux', fin, 'Quand une seule hypothèse reste, indiquez-la dans la carte « Diagnostic ».'],
+    ['Consigner (' + Q + ' ouvert, cadenas, VAT testée, absence de tension)', (S.padlock && !S.q1 && S.proc.absence) || S.replaced || S.done, 'Ouvrez ' + Q + ', posez le cadenas, testez la VAT, puis vérifiez l’absence de tension (par exemple ' + CAB.absEx + ').'],
+    ['Remplacer le composant ou refaire la connexion', S.replaced || S.done, 'Après un bon diagnostic, deux boutons apparaissent dans la carte « Diagnostic ».'],
+    ['Déconsigner et remettre en service', S.done, 'Retirez le cadenas, puis refermez ' + Q + '. Vérifiez que la machine fonctionne.'],
+    ['Rédiger la cause et le compte rendu', S.done && woFilled(W.cause) && woFilled(W.cr), 'Complétez les parties 5 et 6 de la fiche, puis imprimez-la si besoin.']
+  ];
+}
 function stepsList() {
+  if (WO_ON() && !S.guided) return woSteps();
   const Q = CAB.main;
   return [
     ['Observer le symptôme et repérer les appareils concernés', true, CAB.ledHint],
@@ -1787,6 +2011,7 @@ function renderSteps() {
   const L = $('#steps'); if (!L) return;
   const st = stepsList();
   const now = st.findIndex(x => !x[1]);
+  const sn = $('#stepNow'); if (sn) { sn.hidden = !!(S.guided || S.hunt); if (!sn.hidden) sn.replaceChildren(...(now < 0 ? [el('div', { class: 'sn-now', text: '✅ Toutes les étapes sont faites' })] : [el('div', { class: 'sn-lbl', text: 'Étape en cours · ' + (now + 1) + ' / ' + st.length }), el('div', { class: 'sn-now', text: st[now][0] }), st[now + 1] ? el('div', { class: 'sn-next', text: 'Ensuite : ' + st[now + 1][0] }) : null].filter(Boolean))); placeStepNow(); }
   L.replaceChildren(...st.map((x, i) => el('li', { class: x[1] ? 'done' : i === now ? 'now' : '' }, el('span', { class: 'n', text: x[1] ? '✓' : String(i + 1) }),
     el('span', {}, el('span', { text: x[0] }), i === now ? el('span', { class: 'muted', style: 'display:block;font-weight:400;font-size:12.5px;margin-top:2px', text: x[2] }) : null))));
 }
@@ -1952,8 +2177,8 @@ function guideFix(c) {
   return st;
 }
 const GUIDE_INTRO = [
-  { t: 'Lire le symptôme et observer', d: () => 'Le symptôme : « ' + (S.fault ? FAULTS[S.fault].sym : '') + ' »',
-    act: 'Lisez le symptôme, regardez les voyants dans l’armoire, puis cliquez sur le bouton ci-dessous.',
+  { t: 'Lire le symptôme et observer', d: () => 'Le bon de travail : « ' + woCall() + ' »',
+    act: 'Lisez le bon de travail, regardez les voyants dans l’armoire, puis cliquez sur le bouton ci-dessous.',
     btn: 'J’ai observé les voyants', after: () => ledTxt() + ' Les voyants donnent une première piste, mais seule la mesure permet de trouver la cause. On va suivre la tension depuis l’arrivée jusqu’au moteur.' },
   { t: 'Enfiler les gants isolants', d: 'On va mesurer sous tension : les gants isolants sont obligatoires.', act: 'Cliquez sur les GANTS orange, sur l’établi (flèche jaune), ou touche G.', ok: () => S.gloves, hl: { tool: 'gloves', lbl: 'GANTS' } },
   { t: 'Prendre le multimètre', d: 'C’est l’outil de mesure pour chercher la panne sous tension.', act: 'Cliquez sur le MULTIMÈTRE jaune, sur l’établi (flèche jaune), ou touche M.', ok: () => S.tool === 'multi', hl: { tool: 'multi', lbl: 'MULTIMÈTRE' } }
@@ -1977,6 +2202,7 @@ function guideStep() {
 /* ce qui empêche de continuer la mesure sous tension */
 function guideBlock() {
   if (GD.phase !== 'meas') return null;
+  if (WO_ON() && S.wo && !woOk(4)) return { t: 'Complétez d’abord la fiche de diagnostic', d: 'Avant de mesurer, faites valider les parties 1 à 4 de la fiche : risques, constat, partie en défaut, hypothèses.', act: 'Complétez la fiche de diagnostic à droite, partie par partie, et cliquez sur « Faire corriger ».', focus: '#woCard' };
   if (!S.gloves) return { t: 'Remettez vos gants isolants', d: 'On mesure sous tension : gants obligatoires.', act: 'Cliquez sur les GANTS orange sur l’établi (ou touche G).', hl: { tool: 'gloves', lbl: 'GANTS' } };
   if (!S.q1) return { t: 'Refermez ' + CAB.main, d: CAB.main + ' est ouvert : il n’y a plus de tension à mesurer.', act: 'Cliquez sur la poignée de ' + CAB.main + ' pour le refermer.', hl: { comp: CAB.main, lbl: 'CLIQUEZ ICI' } };
   if (S.tool !== 'multi' && !(GUIDE()[GD.k] || {}).check) return { t: 'Reprenez le multimètre', d: 'Il faut le multimètre pour cette mesure.', act: 'Cliquez sur le MULTIMÈTRE jaune sur l’établi (ou touche M).', hl: { tool: 'multi', lbl: 'MULTIMÈTRE' } };
@@ -2183,18 +2409,22 @@ function pulseMarks(now) {
 }
 function renderHud() {
   const h = $('#hud'); h.replaceChildren(
-    el('span', { class: 'pill ' + (S.q1 ? 'warn' : 'ok'), text: CAB.main + ' : ' + (S.q1 ? 'fermé' : 'ouvert') }),
+    S.guided ? el('span', { class: 'pill ' + (S.q1 ? 'warn' : 'ok'), text: CAB.main + ' : ' + (S.q1 ? 'fermé' : 'ouvert') }) : null,
     el('span', { class: 'pill ' + (S.padlock ? 'ok' : ''), text: 'Cadenas : ' + (S.padlock ? 'posé' : 'non') }),
     el('span', { class: 'pill ' + (S.gloves ? 'ok' : ''), text: 'Gants : ' + (S.gloves ? 'oui' : 'non') }));
+  [...h.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });
 }
+function placeStepNow() {}
 function renderMission() {
   const m = $('#mission'); let chip;
   if (S.done) chip = el('span', { class: 'pill ok', text: 'Remis en service' });
   else if (S.found) chip = el('span', { class: 'pill warn', text: 'Cause identifiée' });
   else chip = el('span', { class: 'pill', text: 'En cours' });
-  const kids = [el('div', { class: 'row', style: 'justify-content:space-between' }, el('h2', { text: '🔎 Panne à diagnostiquer', style: 'margin:0' }), chip),
+  const kids = [el('div', { class: 'row', style: 'justify-content:space-between' }, el('h2', { text: WO_ON() ? '📋 Bon de travail N°1' : '🔎 Panne à diagnostiquer', style: 'margin:0' }), chip),
     S.notice ? el('p', { class: 'pill warn', style: 'margin:8px 0;white-space:normal;display:block', text: S.notice }) : null,
-    el('p', { class: 'mis-sym' }, el('b', { text: 'Ce qu’on constate' }), S.fault ? FAULTS[S.fault].sym : CAB.fixed)];
+    WO_ON() ? el('p', { class: 'wo-meta' }, el('span', { text: 'Matériel : ' + CAB.name }), el('span', { text: 'Atelier : Production' }), el('span', { text: 'Temps alloué : 4 h' })) : null,
+    el('p', { class: 'mis-sym' }, el('b', { text: WO_ON() ? 'Motif d’appel de l’opérateur' : 'Ce qu’on constate' }), WO_ON() ? woCall() : S.fault ? FAULTS[S.fault].sym : CAB.fixed),
+    WO_ON() && !S.done ? el('p', { class: 'muted', style: 'margin:0 0 8px;font-size:13px', text: 'Observez l’armoire, faites vos hypothèses et vos mesures. Notez tout dans la fiche de diagnostic ci-dessous. Le schéma électrique s’ouvre à côté de la 3D (bouton « Schéma électrique » en haut).' }) : null];
   if (S.found && S.fault) kids.push(el('p', { class: 'muted', style: 'margin:0 0 8px', text: FAULTS[S.fault].why }));
   if (S.done && S.score && S.score.guided) {
     kids.push(el('div', { class: 'scorebox' }, el('b', { text: 'Dépannage guidé terminé en ' + dur(S.score.ms) + '.' }),
@@ -3485,7 +3715,7 @@ function c3Build() {
     el('div', { class: 'c3-msg', id: 'c3msg' }),
     el('div', { class: 'c3-quick' }, quick('Q1 : 0 ↔ I', 'q1', 'q1'), quick('🟢 S2 Marche', 's2', 's'), quick('🔴 S1 Arrêt', 's1', 's'), quick('🔥 Surcharge F1', 'f1t', 'f1'), quick('🔵 Reset F1', 'f1r', 'f1'), quick('💥 Fusible L1', 'fu', 'fu'), el('button', { type: 'button', class: 'btn', text: '↺ Tout remettre à zéro', onclick: c3reset })),
     el('div', { class: 'retenir', id: 'c3ret' }),
-    el('div', { class: 'row', style: 'gap:10px;margin-top:8px' }, el('button', { type: 'button', class: 'btn primary', text: '📝 Fiche élève à compléter (imprimer)', onclick: () => c3OpenFiche(false) }), el('button', { type: 'button', class: 'btn teach-only', text: '✅ Corrigé de la fiche (enseignant)', onclick: () => c3OpenFiche(true) })));
+    el('div', { class: 'row', style: 'gap:10px;margin-top:8px' }, el('button', { type: 'button', class: 'btn primary', text: '📝 Ma fiche élève à compléter', onclick: () => f1Toggle(true) })));
   $$('.hl', box).forEach(r => r.addEventListener('click', () => c3select(r.dataset.c)));
   setTimeout(() => { if (window.THREE) { try { c3initView($('#c3view')); } catch (e) { console.warn(e); } } c3select('q1'); c3update(); c3say('Cliquez sur l’appareil en 3D pour le manœuvrer, ou utilisez les boutons ci-dessous. Commencez par fermer <b>Q1</b>.'); }, 0);
   return box;
@@ -3515,10 +3745,220 @@ function c3FicheHtml(cor) {
 function c3OpenFiche(cor) { const w = window.open('', '_blank'); if (!w) { alert('Votre navigateur a bloqué la fenêtre : autorisez les fenêtres pour ce site.'); return; } w.document.open(); w.document.write(c3FicheHtml(cor)); w.document.close(); }
 window.__c3FicheHtml = c3FicheHtml;
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const pf = /[?&]printc3=([01])/.exec(location.search); if (pf) setTimeout(() => { const h = c3FicheHtml(pf[1] === '1').replace(/<div class="noprint"[\s\S]*?<\/div>/, ''); document.open(); document.write(h); document.close(); }, 1200); }
+/* ---------- Symboles normalisés redessinés + mini-schémas « où se trouve-t-il ? » + fiche élève interactive ---------- */
+const SY = (() => {
+  const K = '#111', HL = '#ffe066';
+  const L = (x1, y1, x2, y2, c, w, d) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c || K}" stroke-width="${w || 2}" stroke-linecap="round"${d ? ' stroke-dasharray="4 3"' : ''}/>`;
+  const R = (x, y, w, h, c, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" stroke="${c || K}" stroke-width="2" fill="${f || '#fff'}"/>`;
+  const C = (x, y, r, c, f) => `<circle cx="${x}" cy="${y}" r="${r}" stroke="${c || K}" stroke-width="2" fill="${f || '#fff'}"/>`;
+  const T = (x, y, t, s, a, c, w) => `<text x="${x}" y="${y}" font-family="Arial,sans-serif" font-size="${s || 11}" text-anchor="${a || 'middle'}" fill="${c || K}"${w ? ' font-weight="700"' : ''}>${t}</text>`;
+  /* un pôle de contact, de y à y+60 : nature (no / nc) et fonction (sect, int, disj, cont) */
+  const pole = (x, y, o) => {
+    let s = L(x, y, x, y + 20) + L(x, y + 60, x, y + 40);
+    if (o.nc) s += L(x, y + 20, x + 11, y + 20) + L(x, y + 40, x + 13, y + 17);
+    else s += L(x, y + 40, x - 13, y + 18);
+    if (o.f === 'sect' || o.f === 'int') s += L(x - 6, y + 20, x + 6, y + 20);
+    if (o.f === 'int') s += C(x, y + 14, 3.2);
+    if (o.f === 'disj') s += L(x - 5, y + 15, x + 5, y + 25) + L(x + 5, y + 15, x - 5, y + 25);
+    if (o.f === 'cont') s += `<path d="M${x - 6},${y + 20} A6 6 0 0 0 ${x + 6},${y + 20}" stroke="${K}" stroke-width="2" fill="none"/>`;
+    if (o.fuse) s += `<rect x="${x - 4.5}" y="${y + 16}" width="9" height="24" stroke="${K}" stroke-width="2" fill="#fff" transform="rotate(-31 ${x} ${y + 40})"/>`;
+    return s;
+  };
+  const poles = (x, y, n, o) => { let s = ''; for (let i = 0; i < n; i++) s += pole(x + i * 30, y, o); if (n > 1) s += L(x - 7, y + 30, x + (n - 1) * 30 - 7, y + 30, K, 1.6, 1); return s; };
+  const fuse = (x, y) => L(x, y, x, y + 60) + R(x - 6, y + 14, 12, 32);
+  const therm = (x, y) => L(x, y, x, y + 18) + L(x, y + 42, x, y + 60) + `<path d="M${x},${y + 18} v6 h7 v12 h-7 v6" stroke="${K}" stroke-width="2" fill="none"/>`;
+  const coil = (x, y) => L(x, y, x, y + 18) + L(x, y + 42, x, y + 60) + R(x - 13, y + 18, 26, 24) + T(x - 18, y + 16, 'A1', 9, 'end') + T(x - 18, y + 54, 'A2', 9, 'end');
+  const push = (x, y, nc) => pole(x, y, { nc }) + L(nc ? x + 5 : x - 7, y + 30, x - 28, y + 30, K, 1.6, 1) + L(x - 28, y + 22, x - 28, y + 38) + L(x - 28, y + 22, x - 24, y + 22) + L(x - 28, y + 38, x - 24, y + 38);
+  const lamp = (x, y) => L(x, y, x, y + 16) + L(x, y + 44, x, y + 60) + C(x, y + 30, 14) + L(x - 10, y + 20, x + 10, y + 40) + L(x + 10, y + 20, x - 10, y + 40);
+  const box = (x, y, w, h, t1, t2) => R(x - w / 2, y, w, h) + T(x, y + h / 2 - (t2 ? 3 : -4), t1, 11, 'middle', K, 1) + (t2 ? T(x, y + h / 2 + 11, t2, 10) : '');
+  const conv = (x, y, a, b) => R(x - 24, y + 8, 48, 44) + L(x - 24, y + 52, x + 24, y + 8) + T(x - 12, y + 24, a, 12) + T(x + 12, y + 47, b, 12);
+  const term = (x, y) => C(x, y, 4, K, '#fff');
+  const motor = (x, y, c) => C(x, y, 22, c) + T(x, y - 1, 'M', 14, 'middle', c, 1) + T(x, y + 13, '3~', 11, 'middle', c);
+  const earth = (x, y, c) => L(x, y, x, y + 10, c) + L(x - 12, y + 10, x + 12, y + 10, c) + L(x - 8, y + 15, x + 8, y + 15, c) + L(x - 4, y + 20, x + 4, y + 20, c);
+  /* dessin d'un appareil dans la zone y..y+60, centré sur x (puissance : 3 pôles à x-30, x, x+30) */
+  const draw = {
+    isect: (x, y) => poles(x - 30, y, 3, { f: 'int' }) + T(x - 30, y + 72, '', 9),
+    sfus: (x, y) => poles(x - 30, y, 3, { f: 'sect', fuse: 1 }),
+    disj3: (x, y) => poles(x - 30, y, 3, { f: 'disj' }),
+    disj1: (x, y) => pole(x, y, { f: 'disj' }),
+    diff: (x, y) => poles(x - 30, y, 3, { f: 'disj' }) + `<ellipse cx="${x}" cy="${y + 50}" rx="42" ry="7" stroke="${K}" stroke-width="2" fill="none"/>` + L(x + 44, y + 50, x + 54, y + 50, K, 1.6, 1) + L(x + 54, y + 50, x + 54, y + 30, K, 1.6, 1) + L(x + 54, y + 30, x + 41, y + 30, K, 1.6, 1) + T(x + 58, y + 64, 'IΔn', 10, 'start'),
+    fus3: (x, y) => fuse(x - 30, y) + fuse(x, y) + fuse(x + 30, y),
+    fus1: (x, y) => fuse(x, y),
+    therm3: (x, y) => therm(x - 30, y) + therm(x, y) + therm(x + 30, y) + `<rect x="${x - 44}" y="${y + 14}" width="88" height="32" stroke="${K}" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>`,
+    thermc: (x, y) => pole(x, y, { nc: 1 }) + L(x + 6, y + 30, x + 26, y + 30, K, 1.6, 1) + `<path d="M${x + 26},${y + 24} v4 h6 v4 h-6 v4" stroke="${K}" stroke-width="1.8" fill="none"/>` + T(x - 10, y + 8, '95', 9, 'end') + T(x - 10, y + 58, '96', 9, 'end'),
+    cont3: (x, y) => poles(x - 30, y, 3, { f: 'cont' }),
+    contc: (x, y) => pole(x, y, {}) + T(x + 8, y + 10, '13', 9, 'start') + T(x + 8, y + 58, '14', 9, 'start'),
+    aux: (x, y) => pole(x - 18, y, {}) + pole(x + 18, y, { nc: 1 }) + L(x - 25, y + 30, x + 22, y + 30, K, 1.6, 1) + T(x - 26, y + 8, '53', 9, 'end') + T(x - 26, y + 58, '54', 9, 'end') + T(x + 26, y + 8, '61', 9, 'start') + T(x + 26, y + 58, '62', 9, 'start'),
+    kac: (x, y) => pole(x, y, {}),
+    s1: (x, y) => push(x, y, 1), s2: (x, y) => push(x, y, 0),
+    coil: (x, y) => coil(x, y), lamp: (x, y) => lamp(x, y),
+    safe: (x, y) => L(x, y, x, y + 10) + L(x, y + 50, x, y + 60) + box(x, y + 10, 70, 40, 'Module', 'sécurité'),
+    plc: (x, y) => L(x, y, x, y + 10) + L(x, y + 50, x, y + 60) + box(x, y + 10, 70, 40, 'API', 'sortie Q0.0'),
+    alim: (x, y) => L(x, y, x, y + 8) + L(x, y + 52, x, y + 60) + conv(x, y, '~', '='),
+    vfd: (x, y) => L(x - 30, y, x - 30, y + 8) + L(x, y, x, y + 8) + L(x + 30, y, x + 30, y + 8) + L(x - 30, y + 52, x - 30, y + 60) + L(x, y + 52, x, y + 60) + L(x + 30, y + 52, x + 30, y + 60) + R(x - 44, y + 8, 88, 44) + L(x - 44, y + 52, x + 44, y + 8) + T(x - 26, y + 25, '3~', 11) + T(x + 22, y + 47, '3~ f var.', 10),
+    born3: (x, y) => [-30, 0, 30].map(d => L(x + d, y, x + d, y + 60) + term(x + d, y + 30)).join('') + `<rect x="${x - 40}" y="${y + 22}" width="80" height="16" stroke="${K}" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>`,
+    born1: (x, y) => L(x, y, x, y + 60) + term(x, y + 30),
+    pe: (x, y) => ''
+  };
+  const glow = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${HL}" opacity=".75"/>`;
+  const lab = (x, y, t) => T(x, y, t, 13, 'start', '#c0392b', 1);
+  /* volet puissance (200 x 300) */
+  const powerPane = (o, s) => {
+    const x = o + 100, col = [x - 30, x, x + 30], DIM = '#9aa3ab', pe = s.p === 'pe';
+    let g = T(x, 16, 'Circuit de puissance', 12, 'middle', '#c0392b', 1) + col.map((c, i) => T(c, 34, 'L' + (i + 1), 11, 'middle', pe ? DIM : K, 1)).join('') + T(x + 62, 34, 'PE', 11, 'middle', pe ? K : DIM, 1);
+    if (!pe) g = g.replace('</text>', '</text>') + glow(x - 50, 92, 100 + (s.p === 'diff' ? 30 : 0), 86);
+    col.forEach(c => { g += L(c, 40, c, pe ? 215 : 100, pe ? DIM : K); });
+    if (!pe) { g += draw[s.p](x, 105); col.forEach(c => { g += L(c, 165, c, 215); }); g += lab(x + (s.p === 'diff' ? 70 : 48), 102, s.rep); }
+    col.forEach((c, i) => { g += L(c, 215, x - 12 + i * 12, 238, pe ? DIM : K); });
+    g += motor(x, 258, pe ? DIM : K);
+    g += pe ? glow(x + 48, 40, 30, 250) + L(x + 62, 40, x + 62, 262, '#1d8a3a', 3) + L(x + 62, 262, x + 22, 262, '#1d8a3a', 3) + earth(x + 62, 270) + lab(x + 40, 56, 'PE') : L(x + 62, 40, x + 62, 262, DIM, 2, 1) + L(x + 62, 262, x + 22, 262, DIM, 2, 1);
+    return g;
+  };
+  /* volet commande (200 x 300) */
+  const cmdPane = (o, s) => {
+    const x = o + 100, DIM = '#9aa3ab', c = s.c;
+    let g = T(x, 16, 'Circuit de commande', 12, 'middle', '#1f6fb8', 1);
+    const top = c === 'alim' ? '230 V~' : 'L (ou +24 V)';
+    g += T(x, 34, top, 11, 'middle', K, 1) + T(x, 294, 'N (ou 0 V)', 11, 'middle', K, 1);
+    const load = c === 'coil' ? 'coil' : c === 'lamp' ? 'lamp' : c === 'kac' ? 'coil' : 'coil';
+    const loadHl = c === 'coil' || c === 'lamp' || c === 'kac';
+    const loadRep = c === 'lamp' ? 'H1' : c === 'kac' ? 'KA1' : 'KM1';
+    const zoneDraw = c === 'coil' ? 'contc' : c === 'lamp' ? 'contc' : c === 'kac' ? 'kac' : c;
+    const zoneHl = !(c === 'lamp');
+    const zoneW = c === 'aux' ? 110 : c === 'safe' || c === 'plc' ? 96 : c === 'alim' ? 80 : 70;
+    g += L(x, 40, x, 90);
+    if (zoneHl && c !== 'kac' || c === 'kac') g += glow(x - zoneW / 2, 86, zoneW, 76);
+    const zx = c === 'aux' ? x : x;
+    g += draw[zoneDraw](zx, 94);
+    if (c === 'aux') { g += L(x - 18, 40, x - 18, 94) + L(x + 18, 40, x + 18, 94) + L(x - 18, 154, x - 18, 196) + L(x + 18, 154, x + 18, 196); g = g.replace(L(x, 40, x, 90), ''); }
+    g += c === 'aux' ? '' : L(x, 154, x, 196);
+    if (c === 'alim') g += T(x + 30, 172, '24 V=', 11, 'start', '#1f6fb8', 1);
+    const zl = c === 'coil' ? 'KM1' : c === 'lamp' ? '' : c === 'kac' ? 'KA1' : s.rep;
+    g += lab(x + zoneW / 2 + 4, 102, zl);
+    if (c === 'aux') g += L(x - 18, 196, x - 18, 206) + L(x + 18, 196, x + 18, 206) + L(x - 18, 206, x + 18, 206) + L(x, 206, x, 214);
+    const ly = 214;
+    if (loadHl) g += glow(x - 40, ly - 4, 80, 68);
+    g += (load === 'lamp' ? lamp(x, ly) : coil(x, ly)).replace(/stroke="#111"/g, loadHl ? 'stroke="#111"' : `stroke="${DIM}"`);
+    g += T(x + 30, ly + 34, loadRep, 12, 'start', loadHl ? '#c0392b' : DIM, 1);
+    g += L(x, ly + 60, x, 284);
+    if (c === 'born1') g = g + glow(x - 14, 280, 28, 0);
+    return g;
+  };
+  const SPEC = {
+    'Interrupteur-sectionneur': { p: 'isect', rep: 'Q1' }, 'Sectionneur porte-fusibles': { p: 'sfus', rep: 'Q1' },
+    'Disjoncteur (et disjoncteur-moteur)': { p: 'disj3', c: 'disj1', rep: 'Q2' }, 'Disjoncteur différentiel': { p: 'diff', rep: 'Q0' },
+    'Fusibles': { p: 'fus3', c: 'fus1', rep: 'F1' }, 'Relais thermique': { p: 'therm3', c: 'thermc', rep: 'F2' },
+    'Contacteur': { p: 'cont3', c: 'coil', rep: 'KM1' }, 'Bloc de contacts auxiliaires': { c: 'aux', rep: 'KM1' },
+    'Contacteur auxiliaire (relais)': { c: 'kac', rep: 'KA1' }, 'Boutons poussoirs': { c: 'push', rep: 'S1 / S2' }, 'Voyants': { c: 'lamp', rep: 'H1' },
+    'Module de sécurité': { c: 'safe', rep: 'KA2' }, 'Automate programmable': { c: 'plc', rep: 'API' }, 'Variateur de vitesse': { p: 'vfd', rep: 'U2' },
+    'Alimentation 24 V': { c: 'alim', rep: 'U1' }, 'Bornier': { p: 'born3', c: 'born1', rep: 'X1' }, 'Barre de terre': { p: 'pe', rep: 'PE' }
+  };
+  draw.push = (x, y) => push(x, y, 1);
+  const pushPane = (o, s) => { /* deux boutons : S1 (NF) puis S2 (NO) */
+    const x = o + 100; let g = T(x, 16, 'Circuit de commande', 12, 'middle', '#1f6fb8', 1) + T(x, 34, 'L (ou +24 V)', 11, 'middle', K, 1) + T(x, 294, 'N (ou 0 V)', 11, 'middle', K, 1);
+    g += glow(x - 40, 52, 88, 150) + L(x, 40, x, 56) + push(x, 56, 1) + push(x, 136, 0) + L(x, 116, x, 136) + lab(x + 16, 72, 'S1 (arrêt)') + lab(x + 16, 152, 'S2 (marche)');
+    g += L(x, 196, x, 214) + coil(x, 214).replace(/stroke="#111"/g, 'stroke="#9aa3ab"') + T(x + 30, 248, 'KM1', 12, 'start', '#9aa3ab', 1) + L(x, 274, x, 284);
+    return g;
+  };
+  const mini = name => {
+    const s = SPEC[name]; if (!s) return '';
+    const panes = []; if (s.p) panes.push(o => powerPane(o, s)); if (s.c) panes.push(o => s.c === 'push' ? pushPane(o, s) : cmdPane(o, s));
+    const w = panes.length * 210;
+    return `<svg class="minisch" viewBox="0 0 ${w} 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Où se trouve le symbole : ${name}"><rect width="${w}" height="300" fill="#fff"/>` + panes.map((f, i) => (i ? L(i * 210 - 5, 10, i * 210 - 5, 290, '#d3dae1', 1.5) : '') + f(i * 210)).join('') + '</svg>';
+  };
+  /* symbole seul (sans repère), pour les tests et la fiche */
+  const alone = name => {
+    const s = SPEC[name]; if (!s) return '';
+    let g;
+    if (s.p === 'pe') g = L(70, 12, 70, 60, '#1d8a3a', 3) + earth(70, 60);
+    else if (s.p) g = draw[s.p](70, 20) + L(40, 8, 40, 20) + L(70, 8, 70, 20) + L(100, 8, 100, 20) + L(40, 80, 40, 92) + L(70, 80, 70, 92) + L(100, 80, 100, 92);
+    else if (s.c === 'push') g = push(55, 6, 1) + push(105, 6, 0);
+    else if (s.c === 'lamp') g = lamp(70, 20);
+    else if (s.c === 'kac') g = coil(48, 20) + pole(98, 20, {}) + L(62, 50, 91, 50, K, 1.6, 1);
+    else if (s.c === 'aux') g = draw.aux(70, 20);
+    else g = draw[s.c](70, 20);
+    return `<svg viewBox="0 0 140 100" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="100" fill="#fff"/>${g}</svg>`;
+  };
+  const url = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  return { mini, alone, url, SPEC };
+})();
+/* sur chaque carte du cours : mini-schéma propre à la place de l'ancien symbole */
+function symCards() {
+  $$('#crs1 figure.comp').forEach(f => {
+    const nm = ((f.querySelector('.comp-top b') || {}).textContent || '').trim(); if (!SY.SPEC[nm] || f.querySelector('.minisch')) return;
+    let cr = f.querySelector('.cr'); if (!cr) { const cl = el('div', { class: 'cl' }); cl.append(...f.childNodes); f.append(cl); f.classList.add('sym'); cr = el('div', { class: 'cr' }); f.append(cr); }
+    let im = cr.querySelector('img'); if (!im) { im = el('img', { alt: 'Symbole : ' + nm }); cr.append(im); }
+    im.src = SY.url(SY.alone(nm)); im.classList.add('sym-alone'); im.removeAttribute('title');
+    const w = el('div', { class: 'cr-mini' }, el('div', { class: 'cr-h', text: '📐 Son symbole et sa place dans le schéma' }));
+    w.insertAdjacentHTML('beforeend', SY.mini(nm)); cr.append(w);
+  });
+}
+/* ---------- fiche élève interactive : les composants d'une armoire ---------- */
+const F1_ITEMS = () => QZ_COMP.map(([n, l, g], i) => ({ n, l, g, i, circ: (SY.SPEC[n] || {}).p && (SY.SPEC[n] || {}).c ? 'pc' : (SY.SPEC[n] || {}).p ? 'p' : 'c' }));
+const F1_KEY = () => 'fiche1-' + (S.session ? S.session.code : 'demo');
+function f1Load() { try { return JSON.parse(lsGet(F1_KEY()) || '{}'); } catch { return {}; } }
+function f1Save(d) { lsSet(F1_KEY(), JSON.stringify(d)); }
+const F1_NAME = { 'Interrupteur-sectionneur': /sectionn/, 'Sectionneur porte-fusibles': /porte|sectionn.*fus/, 'Disjoncteur (et disjoncteur-moteur)': /disjonct/, 'Disjoncteur différentiel': /differen/, 'Fusibles': /fusib/, 'Relais thermique': /thermi/, 'Contacteur': /contacteur/, 'Bloc de contacts auxiliaires': /bloc|aux/, 'Contacteur auxiliaire (relais)': /relai|auxil/, 'Boutons poussoirs': /bouton|pouss/, 'Voyants': /voyant/, 'Module de securite': /securit/, 'Module de sécurité': /securit/, 'Automate programmable': /automate|api/, 'Variateur de vitesse': /variat/, 'Alimentation 24 V': /alim/, 'Bornier': /borni/, 'Barre de terre': /terre/ };
+function f1Check(it, d) {
+  const nm = nrmQ(d.nom), rep = String(d.rep || '').toUpperCase().replace(/[^A-Z]/g, ''), role = nrmQ(d.role);
+  const r = {
+    nom: !!(F1_NAME[it.n] && F1_NAME[it.n].test(nm)),
+    rep: it.l.some(x => rep === x || rep.startsWith(x) && x.length > 1),
+    circ: (d.p ? 'p' : '') + (d.c ? 'c' : '') === it.circ,
+    role: it.g.every(grp => grp.some(k => role.includes(k))),
+    sym: d.sym === it.i
+  };
+  return r;
+}
+function f1Opts(i, N) { const o = [i, (i + 5) % N, (i + 11) % N, (i + 3) % N]; const p = [[0, 1, 2, 3], [2, 0, 3, 1], [1, 3, 0, 2], [3, 2, 1, 0]][i % 4]; return p.map(k => o[k]); }
+function f1Render() {
+  const dr = $('#fiche1'); if (!dr) return; const items = F1_ITEMS(), D = f1Load(), N = items.length;
+  const done = items.filter(it => D[it.i] && D[it.i].ok).length;
+  const head = el('div', { class: 'f1-head' },
+    el('div', { class: 'row', style: 'justify-content:space-between;align-items:center' }, el('h2', { text: '📝 Ma fiche élève · les composants' }), el('button', { type: 'button', class: 'btn', text: '✕ Fermer', onclick: () => f1Toggle(false) })),
+    el('p', { class: 'muted', text: 'Complétez chaque appareil pendant que le professeur le présente au tableau, puis cliquez sur « Vérifier ». Vos réponses sont gardées sur cet appareil.' }),
+    el('div', { class: 'f1-prog' }, el('i', { style: 'width:' + Math.round(100 * done / N) + '%' })), el('div', { class: 'muted', style: 'font-size:13px;margin:4px 0 8px', text: done + ' / ' + N + ' appareils justes' }),
+    el('div', { class: 'row', style: 'gap:8px' }, el('button', { type: 'button', class: 'btn', text: '🖨️ Imprimer ma fiche', onclick: () => { document.body.classList.add('printf1'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('printf1'), 500); }, 50); } }),
+      el('button', { type: 'button', class: 'btn', text: '🗑️ Tout effacer', onclick: () => { if (confirm('Effacer toutes vos réponses de la fiche ?')) { f1Save({}); f1Render(); } } })));
+  const cards = items.map(it => {
+    const d = D[it.i] || {}, card = compCard(it.n), photo = card && card.querySelector('.imgs img'), r = d.chk ? f1Check(it, d) : null;
+    const up = (k, v) => { const X = f1Load(); X[it.i] = Object.assign(X[it.i] || {}, { [k]: v, chk: false, ok: false }); f1Save(X); };
+    const mark = k => r ? el('span', { class: 'f1-m ' + (r[k] ? 'ok' : 'ko'), text: r[k] ? '✓' : '✗' }) : null;
+    const opts = f1Opts(it.i, N);
+    const ans = r && !Object.values(r).every(Boolean) ? el('div', { class: 'f1-ans' }, el('b', { text: 'À corriger : ' }),
+      [!r.nom && 'nom : ' + it.n, !r.rep && 'repère : ' + it.l.join(' ou '), !r.circ && 'circuit : ' + ({ p: 'puissance', c: 'commande', pc: 'puissance et commande' })[it.circ], !r.role && 'rôle : ' + ((card && (card.querySelector('figcaption p') || {}).textContent) || '').split('.')[0] + '.', !r.sym && 'symbole : voir celui encadré en vert'].filter(Boolean).join(' · ')) : null;
+    return el('section', { class: 'f1-it' + (d.ok ? ' ok' : r ? ' ko' : '') },
+      el('div', { class: 'f1-top' }, el('span', { class: 'f1-n', text: String(it.i + 1) }), photo ? el('img', { src: photo.src, alt: 'Appareil n° ' + (it.i + 1) }) : null,
+        el('div', { class: 'f1-ff' },
+          el('label', {}, el('span', {}, 'Nom de l’appareil ', mark('nom')), el('input', { type: 'text', value: d.nom || '', oninput: e => up('nom', e.target.value) })),
+          el('label', {}, el('span', {}, 'Lettre de repère ', mark('rep')), el('input', { type: 'text', class: 'f1-rep', value: d.rep || '', maxlength: '5', oninput: e => up('rep', e.target.value) })))),
+      el('div', { class: 'f1-circ' }, el('span', {}, 'Circuit ', mark('circ')),
+        el('label', {}, el('input', { type: 'checkbox', checked: !!d.p, onchange: e => up('p', e.target.checked) }), ' Puissance'),
+        el('label', {}, el('input', { type: 'checkbox', checked: !!d.c, onchange: e => up('c', e.target.checked) }), ' Commande')),
+      el('label', { class: 'f1-role' }, el('span', {}, 'À quoi sert-il ? ', mark('role')), el('textarea', { rows: '2', text: d.role || '', oninput: e => up('role', e.target.value) })),
+      el('div', { class: 'f1-sym' }, el('span', {}, 'Son symbole ', mark('sym')),
+        el('div', { class: 'f1-opts' }, ...opts.map(j => el('button', { type: 'button', class: 'f1-o' + (d.sym === j ? ' sel' : '') + (r && j === it.i && !r.sym ? ' good' : ''), title: 'Choisir ce symbole', onclick: () => { up('sym', j); f1Render(); } }, el('img', { src: SY.url(SY.alone(items[j].n)), alt: 'Symbole ' + (opts.indexOf(j) + 1) }))))),
+      el('div', { class: 'row', style: 'margin-top:8px;gap:8px;align-items:center' }, el('button', { type: 'button', class: 'btn primary', text: '✔ Vérifier', onclick: () => { const X = f1Load(), v = X[it.i] || {}; const rr = f1Check(it, v); v.chk = true; v.ok = Object.values(rr).every(Boolean); X[it.i] = v; f1Save(X); f1Render(); } }),
+        d.ok ? el('b', { style: 'color:#2f9e63', text: '✅ Tout est juste !' }) : null),
+      ans);
+  });
+  const keep = dr.querySelector('.f1-body') ? dr.querySelector('.f1-body').scrollTop : 0;
+  const body = el('div', { class: 'f1-body' }, ...cards); dr.replaceChildren(head, body); body.scrollTop = keep;
+}
+function f1Toggle(on) { let dr = $('#fiche1'); if (!dr) { dr = el('aside', { id: 'fiche1', class: 'f1', 'aria-label': 'Fiche élève' }); document.body.append(dr); } dr.hidden = !on; document.body.classList.toggle('f1on', on); if (on) f1Render(); }
+/* fenêtre intégrée pour afficher une fiche HTML (au lieu d'un onglet que le navigateur peut bloquer) */
+function htmlOverlay(html) {
+  let ov = $('#htmlOv'); if (ov) ov.remove();
+  const fr = el('iframe', { title: 'Fiche', class: 'ov-fr' }); fr.srcdoc = html;
+  ov = el('div', { id: 'htmlOv', class: 'ov' }, el('div', { class: 'ov-bar' }, el('button', { type: 'button', class: 'btn primary', text: '🖨️ Imprimer', onclick: () => fr.contentWindow.print() }), el('button', { type: 'button', class: 'btn', text: '✕ Fermer', onclick: () => ov.remove() })), fr);
+  document.body.append(ov);
+}
 function initCourses() {
+  symCards();
   $$('.course.quizcard').forEach(b => b.onclick = () => startQuiz(b.dataset.quiz));
   refreshBest();
   const c1 = $('#crs1'); if (!c1 || $('#crsHero')) return;
+  const lead1 = $('.crs-lead', c1); if (lead1) lead1.after(el('div', { class: 'row', style: 'gap:10px;margin:8px 0' }, el('button', { type: 'button', class: 'btn primary', text: '📝 Ma fiche élève à compléter', onclick: () => f1Toggle(true) })));
   const cards = $$('figure.comp', c1), ico = ['🛡️', '🎛️', '⚡', '🔌', '🔧'];
   const hs = $$('h3.crs-h', c1);
   hs.forEach((h, i) => { h.id = 'fam' + i; h.prepend(el('span', { class: 'ico', text: ico[i] || '📌' })); const g = h.nextElementSibling; if (g && g.classList.contains('comp-grid')) g.classList.add('fam-' + i); });
@@ -3540,7 +3980,7 @@ function initCourses() {
   if (!$('#c3')) { document.head.append(el('style', { text: C3CSS })); hero.after(c3Build()); setTimeout(c3cards, 700); const ph = hs[0]; if (ph) ph.before(el('h3', { class: 'c3-ph', text: '📸 Les fiches détaillées, en photos' })); }
   const cta = (kinds) => el('div', { class: 'crs-cta' }, el('p', { text: '🎯 Vous pensez connaître ce cours ? Vérifiez-le avec un petit test corrigé tout de suite.' }), el('div', { class: 'row' }, ...kinds.map(k => el('button', { type: 'button', class: 'btn primary big', text: QZ_TITLES[k].replace('Test : ', 'Tester : '), onclick: () => startQuiz(k) }))));
   c1.append(cta(['comp']));
-  const c2 = $('#crs2'); $('.crs-lead', c2).after(el('div', { class: 'row', style: 'gap:10px;margin:8px 0' }, el('button', { type: 'button', class: 'btn primary', text: '🎯 Tester : puissance et commande', onclick: () => startQuiz('pc') }), el('button', { type: 'button', class: 'btn', text: '🔣 Tester : les symboles', onclick: () => startQuiz('sym') }), el('button', { type: 'button', class: 'btn', text: '📝 Fiche élève à compléter (imprimer)', onclick: () => openFiche(false) }), el('button', { type: 'button', class: 'btn teach-only', text: '✅ Corrigé de la fiche (enseignant)', onclick: () => openFiche(true) })));
+  const c2 = $('#crs2'); $('.crs-lead', c2).after(el('div', { class: 'row', style: 'gap:10px;margin:8px 0' }, el('button', { type: 'button', class: 'btn primary', text: '🎯 Tester : puissance et commande', onclick: () => startQuiz('pc') }), el('button', { type: 'button', class: 'btn', text: '🔣 Tester : les symboles', onclick: () => startQuiz('sym') }), el('button', { type: 'button', class: 'btn', text: '📝 Fiche élève à compléter', onclick: () => htmlOverlay(ficheHtml(false)) })));
   c2.append(cta(['pc', 'sym']));
   initAnim();
 }
@@ -3932,6 +4372,7 @@ function bindUi() {
   const showView = v => {
     if ((v === 'sim' || v === 'schema') && !S.teacher && !coursOk()) v = 'act';
     if (v === 'act') renderLock();
+    document.body.classList.remove('schfloat');
     Object.keys(VIEWS).forEach(k => { $('#' + VIEWS[k]).hidden = k !== v; });
     ['navHub', 'navHome', 'navAct', 'navTeach'].forEach(n => $('#' + n).setAttribute('aria-pressed', String(n === NAVOF[v])));
     if (v === 'hub') initHub(); else HUB.run = false;
@@ -3942,9 +4383,13 @@ function bindUi() {
   goView = showView;
   $('#navHub').onclick = () => showView('hub');
   $('#elecBack').onclick = () => showView('hub'); $('#elecAct').onclick = () => { showView('act'); window.scrollTo(0, 0); };
-  $('#elecQuiz').onclick = () => { const q = $('#viewHome .course.quizcard'); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-  $('#elecCrs').onclick = () => { const q = $('#courseList'); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; $('#navHome').onclick = () => showView('home'); $('#navAct').onclick = () => showView('act'); $('#navTeach').onclick = () => showView('teach');
-  $('#subBack').onclick = () => showView('act'); $('#subSim').onclick = () => showView('sim'); $('#subSchema').onclick = () => showView('schema');
+  const elecSec = q => { $('#secCrs').hidden = q; $('#secQuiz').hidden = !q; $('#elecCrs').setAttribute('aria-pressed', String(!q)); $('#elecQuiz').setAttribute('aria-pressed', String(q)); };
+  elecSec(false);
+  $('#elecQuiz').onclick = () => { elecSec(true); $('#secQuiz').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  $('#elecCrs').onclick = () => { elecSec(false); $('#secCrs').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; $('#navHome').onclick = () => showView('home'); $('#navAct').onclick = () => showView('act'); $('#navTeach').onclick = () => showView('teach');
+  $('#subBack').onclick = () => showView('act'); $('#subSim').onclick = () => showView('sim'); $('#subSchema').onclick = () => { if ($('#viewSim').hidden) { showView('schema'); return; } const on = $('#viewSchema').hidden; document.body.classList.toggle('schfloat', on); $('#viewSchema').hidden = !on; $('#subSchema').setAttribute('aria-pressed', String(on)); if (on) { schemaKey = CAB.key; initSchema(); } };
+  $('#schClose').onclick = () => { document.body.classList.remove('schfloat'); $('#viewSchema').hidden = true; $('#subSchema').setAttribute('aria-pressed', 'false'); };
+  (() => { const pn = $('#viewSchema'), hd = $('#viewSchema .hello'); let d = null; hd.addEventListener('pointerdown', e => { if (!document.body.classList.contains('schfloat') || e.target.closest('select,button')) return; const r = pn.getBoundingClientRect(); d = [e.clientX - r.left, e.clientY - r.top]; hd.setPointerCapture(e.pointerId); }); hd.addEventListener('pointermove', e => { if (!d) return; pn.style.left = Math.max(0, Math.min(innerWidth - 120, e.clientX - d[0])) + 'px'; pn.style.top = Math.max(0, Math.min(innerHeight - 60, e.clientY - d[1])) + 'px'; }); hd.addEventListener('pointerup', () => { d = null; }); })();
   $$('.course.open[data-cab]').forEach(b => { const k = b.dataset.cab; b.onclick = () => { openCab(k, b.dataset.mode || ''); showView('sim'); window.scrollTo(0, 0); }; const d = b.querySelector('[data-desc]'); if (d && CABS[k]) d.textContent = CABS[k].desc; });
   $$('.course.folder').forEach(b => { const f = $('#' + b.dataset.folder); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', b.dataset.folder); if (f) { b.after(f); f.hidden = true; } b.onclick = () => showFolder(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.folder); });
   $$('[data-back]').forEach(b => { b.onclick = () => { showFolder(null); window.scrollTo(0, 0); }; });
@@ -4840,6 +5285,7 @@ const EXT = (() => {
   };
   return {
     key: 'extrudicc', name: 'Armoire extrudicc', short: 'extrudicc', main: 'Q2', simple: false,
+    workOrder: true, call: k => (k === 'ka2' || k === 'y' ? 'L’opérateur de l’atelier de production signale une défaillance : la machine ne produit plus. Trouvez la panne.' : WO_MOT),
     desc: 'Alimentation 24 V, module de sécurité, deux contacteurs en série et une électrovanne : une panne est tirée au hasard. Consignez, mesurez, puis posez votre diagnostic.',
     acText: '230 V, 400 V', absEx: 'L1 et L2 en aval de Q2',
     ledHint: 'Regardez les voyants : vert = alimenté (U1, F1), jaune = contacteur fermé (KM1, K1S) ou valve alimentée (Y), jaune de F1 = sorties actives.',
